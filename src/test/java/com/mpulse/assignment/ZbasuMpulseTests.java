@@ -4,10 +4,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ZbasuMpulseTests {
+class ZbasuMpulseApplicationTests {
 
 	@Test
 	void contextLoads() {
 	}
 
+	@Test
+	void mainMethodRuns() {
+		ZbasuMpulseApplication.main(new String[] {"--server.port=0"});
+	}
 }
