@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mpulse.assignment.exception.MeaningfulUseDataException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -20,25 +21,31 @@ import java.util.List;
 @Slf4j
 public class MeaningfulUseService {
 
-    private static final String API_URL =
-            "https://healthit.gov/data/open-api?source=Meaningful-Use-Acceleration-Scorecard.csv";
+    private final String apiUrl;
+    private final HttpClient client;
+    private final ObjectMapper mapper = new ObjectMapper();
+
+    public MeaningfulUseService(
+            @Value("${meaningful-use.api-url}") String apiUrl) {
+
+        this.apiUrl = apiUrl;
+        this.client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+    }
 
     public record StateData(String state, String code, double hospPercentage, double cahPercentage) {}
 
-    private final HttpClient client = HttpClient.newBuilder()
-            .followRedirects(HttpClient.Redirect.NORMAL)
-            .build();
-    private final ObjectMapper mapper = new ObjectMapper();
 
     public List<StateData> getMeaningfulUseData(String year) {
 
         validateYear(year);
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(API_URL))
+                .uri(URI.create(apiUrl))
                 .GET()
                 .build();
         try {
-            log.debug("Calling HealthIT API: {}", API_URL);
+            log.debug("Calling HealthIT API: {}", apiUrl);
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             log.info("HealthIT API responded with status={} for year={}", response.statusCode(), year);
             if (response.statusCode() != 200) {

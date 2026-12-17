@@ -35,7 +35,8 @@ class MeaningfulUseServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new MeaningfulUseService();
+        service = new MeaningfulUseService("http://localhost:8080/mock-api");
+
         ReflectionTestUtils.setField(service, "client", mockHttpClient);
     }
 
