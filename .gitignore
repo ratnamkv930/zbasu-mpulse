@@ -6,6 +6,9 @@ target/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+# Maven generated files
+target/
+effective-pom.xml
 
 # Log file
 *.log
