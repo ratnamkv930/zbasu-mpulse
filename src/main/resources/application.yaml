@@ -4,7 +4,7 @@ spring:
 
 
 meaningful-use:
-  api-url: https://healthit:gov/data/open-api?source=Meaningful-Use-Acceleration-Scorecard.csv
+  api-url: https://healthit.gov/data/open-api?source=Meaningful-Use-Acceleration-Scorecard.csv
 
 server:
   port: 8082
