@@ -2,7 +2,7 @@ package com.mpulse.assignment.controller;
 
 import com.mpulse.assignment.exception.GlobalExceptionHandler;
 import com.mpulse.assignment.exception.MeaningfulUseDataException;
-import com.mpulse.assignment.service.MeaningfulUseService;
+import com.mpulse.assignment.service.impl.MeaningfulUseServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -25,13 +25,13 @@ class MeaningfulUseControllerTest {
     private MockMvc mockMvc;
 
     @MockitoBean
-    private MeaningfulUseService service;
+    private MeaningfulUseServiceImpl service;
 
     @Test
     void getByYear_DefaultYear2014_ReturnsOk() throws Exception {
-        List<MeaningfulUseService.StateData> mockData = List.of(
-                new MeaningfulUseService.StateData("Vermont", "VT", 100.0, 100.0),
-                new MeaningfulUseService.StateData("Texas", "TX", 85.0, 70.0)
+        List<MeaningfulUseServiceImpl.StateData> mockData = List.of(
+                new MeaningfulUseServiceImpl.StateData("Vermont", "VT", 100.0, 100.0),
+                new MeaningfulUseServiceImpl.StateData("Texas", "TX", 85.0, 70.0)
         );
         when(service.getMeaningfulUseData("2014")).thenReturn(mockData);
 

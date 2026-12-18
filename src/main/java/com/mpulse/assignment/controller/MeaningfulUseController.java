@@ -1,7 +1,7 @@
 package com.mpulse.assignment.controller;
 
 
-import com.mpulse.assignment.service.MeaningfulUseService;
+import com.mpulse.assignment.service.impl.MeaningfulUseServiceImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,17 +16,17 @@ import java.util.List;
 @Slf4j
 public class MeaningfulUseController {
 
-    private final MeaningfulUseService service;
+    private final MeaningfulUseServiceImpl service;
 
-    public MeaningfulUseController(MeaningfulUseService service) {
+    public MeaningfulUseController(MeaningfulUseServiceImpl service) {
         this.service = service;
     }
 
     @GetMapping
-    public ResponseEntity<List<MeaningfulUseService.StateData>> getByYear(
+    public ResponseEntity<List<MeaningfulUseServiceImpl.StateData>> getByYear(
             @RequestParam(defaultValue = "2014") String year) {
         log.info("Received request for meaningful use data, year={}", year);
-        List<MeaningfulUseService.StateData> data = service.getMeaningfulUseData(year);
+        List<MeaningfulUseServiceImpl.StateData> data = service.getMeaningfulUseData(year);
         log.info("Returning {} records for year={}", data.size(), year);
         return ResponseEntity.ok(data);
     }
